@@ -1,0 +1,270 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KeyDeck  ·  AI 额度管理" Width="1100" Height="736" MinWidth="920" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="#F4F6FB" Foreground="#20243D"
+        FontFamily="Microsoft YaHei UI" FontSize="15" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#EBEAFE"/><Setter Property="Foreground" Value="#5143C8"/>
+      <Setter Property="Padding" Value="16,9"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="15"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Base" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Base" Property="Opacity" Value=".80"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Base" Property="Opacity" Value=".62"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Base" Property="Opacity" Value=".5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="#5C4DE2"/><Setter Property="Foreground" Value="White"/>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#535D76"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,2"/><Setter Property="FontSize" Value="15"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border Name="Box" Background="Transparent" CornerRadius="9" Padding="16,13">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center" Text="{TemplateBinding Tag}" Margin="0,0,13,0"/>
+                <ContentPresenter/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#F6F6FD"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Box" Property="Background" Value="#EEEDFF"/>
+                <Setter Property="Foreground" Value="#5446CA"/><Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="CornerRadius" Value="15"/><Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E4E7F0"/><Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style x:Key="Column" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#535D76"/><Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Input" TargetType="Control">
+      <Setter Property="Background" Value="#F9FAFD"/><Setter Property="Foreground" Value="#242744"/>
+      <Setter Property="BorderBrush" Value="#CFD5E6"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="15"/><Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Margin" Value="0,7,0,14"/>
+    </Style>
+    <Style TargetType="TextBox" BasedOn="{StaticResource Input}"/>
+    <Style TargetType="PasswordBox" BasedOn="{StaticResource Input}"/>
+    <Style x:Key="Number" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontSize" Value="34"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="White"/>
+    </Style>
+  </Window.Resources>
+  <Grid Background="#F4F6FB">
+    <Grid Name="Shell">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="203"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Border Background="White" BorderThickness="0,0,1,0" BorderBrush="#E2E5F0" Padding="16,32,16,24">
+        <DockPanel>
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="7,0,0,39">
+            <Border Background="#5C4DE2" CornerRadius="11" Width="39" Height="39">
+              <Canvas Width="26" Height="26">
+                <Path Fill="#BAFAEA" Data="M 1 8 L13 1 25 8 13 15 Z"/>
+                <Path Stroke="White" StrokeThickness="2.5" StrokeLineJoin="Round" Data="M 2 13 L 13 19 24 13 M 2 18 L 13 24 24 18"/>
+              </Canvas>
+            </Border>
+            <TextBlock Text="KeyDeck" FontFamily="Segoe UI" FontSize="24" FontWeight="Bold" Margin="10,1,0,0"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" Margin="15,0,15,0">
+            <CheckBox Name="StartOnLogin" Content="开机自启" Cursor="Hand" Foreground="#535D76" Margin="0,0,0,17"
+                      ToolTip="登录 Windows 后在托盘运行，恢复上次的接口状态">
+              <CheckBox.Template>
+                <ControlTemplate TargetType="CheckBox">
+                  <Grid Background="Transparent">
+                    <ContentPresenter VerticalAlignment="Center"/>
+                    <Border Name="Track" Background="#C2C9D8" HorizontalAlignment="Right" Width="37" Height="21" CornerRadius="11" Padding="3">
+                      <Ellipse Name="Thumb" Width="15" Height="15" HorizontalAlignment="Left" Fill="White"/>
+                    </Border>
+                  </Grid>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                      <Setter TargetName="Track" Property="Background" Value="#5C4DE2"/>
+                      <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </CheckBox.Template>
+            </CheckBox>
+            <Border Background="#E9ECF3" Height="1" Margin="0,0,0,17"/>
+            <StackPanel Orientation="Horizontal">
+              <Ellipse Width="9" Height="9" Fill="#A1AABE" Name="Light"/>
+              <TextBlock Name="Status" Margin="9,0,0,0" Text="统一接口已关闭"/>
+            </StackPanel>
+          </StackPanel>
+          <StackPanel>
+            <RadioButton Name="HomeNav" Style="{StaticResource Nav}" Tag="&#xE80F;" Content="账号总览" IsChecked="True"/>
+            <RadioButton Name="ApiNav" Style="{StaticResource Nav}" Tag="&#xE71B;" Content="统一接口"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <DockPanel Grid.Column="1" Margin="30,28,30,25">
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,21" Height="44">
+          <TextBlock Name="Heading" FontSize="26" FontWeight="Bold" VerticalAlignment="Center"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="RefreshAll" Content="刷新全部" Padding="19,11" Margin="0,0,12,0"/>
+            <Button Name="Add" Style="{StaticResource Primary}" Padding="19,11" Content="＋  添加账号"/>
+          </StackPanel>
+        </Grid>
+        <Grid>
+        <DockPanel Name="Home">
+          <Border DockPanel.Dock="Top" CornerRadius="17" Height="126" Margin="0,0,0,18">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="1,.7">
+                <GradientStop Color="#282660" Offset="0"/><GradientStop Color="#5142BB" Offset=".68"/><GradientStop Color="#6952D9" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+              <Canvas ClipToBounds="True" IsHitTestVisible="False" HorizontalAlignment="Right" Width="310" Opacity=".13">
+                <Ellipse Width="360" Height="360" Canvas.Left="70" Canvas.Top="-83" Stroke="#E5E4FF" StrokeThickness="38"/>
+                <Ellipse Width="253" Height="253" Canvas.Left="124" Canvas.Top="-29" Stroke="#F2EAFF" StrokeThickness="2"/>
+                <Ellipse Width="216" Height="216" Canvas.Left="143" Canvas.Top="-10" Stroke="#F2EAFF" StrokeThickness="2"/>
+              </Canvas>
+              <Grid Margin="28,20">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="1.55*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,17,0">
+                  <TextBlock Text="余额合计" Foreground="#EEEDFF"/>
+                  <Viewbox Height="47" StretchDirection="DownOnly" HorizontalAlignment="Left"><TextBlock Style="{StaticResource Number}" Name="Total"/></Viewbox>
+                </StackPanel>
+                <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="#42FFFFFF" Padding="24,0,0,0" VerticalAlignment="Center">
+                  <StackPanel>
+                    <TextBlock Text="今日签到" Foreground="#EEEDFF"/>
+                    <TextBlock Name="Signed" Style="{StaticResource Number}" Height="47"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" BorderThickness="1,0,0,0" BorderBrush="#42FFFFFF" Padding="24,0,0,0" VerticalAlignment="Center">
+                  <StackPanel>
+                    <TextBlock Text="本月 API 请求" Foreground="#EEEDFF"/>
+                    <TextBlock Name="Count" Style="{StaticResource Number}" Height="47"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Grid>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <DockPanel>
+              <DockPanel DockPanel.Dock="Top" Margin="21,15,18,15">
+                <TextBlock Text="账号明细" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Name="CheckInAll" HorizontalAlignment="Right" Content="依次签到"/>
+              </DockPanel>
+              <Grid Background="#F7F8FC" DockPanel.Dock="Top" Height="44">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="1.24*"/><ColumnDefinition/><ColumnDefinition Width="112"/><ColumnDefinition Width="174"/></Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource Column}" Margin="22,0,0,0" Text="账号别名"/>
+                <TextBlock Style="{StaticResource Column}" Grid.Column="1" Text="剩余额度"/>
+                <TextBlock Style="{StaticResource Column}" Grid.Column="2" Margin="13,0,0,0" Text="今日签到"/>
+                <TextBlock Style="{StaticResource Column}" Grid.Column="3" Margin="0,0,24,0" HorizontalAlignment="Right" Text="操作"/>
+              </Grid>
+              <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="Rows"/></ScrollViewer>
+                <StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+                  <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" FontSize="30" Foreground="#8D85E6" HorizontalAlignment="Center"/>
+                  <TextBlock FontSize="16" FontWeight="SemiBold" Text="还没有账号记录" Margin="0,10,0,4" HorizontalAlignment="Center"/>
+                </StackPanel>
+              </Grid>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+        <ScrollViewer Name="Api" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <Border Style="{StaticResource Card}" Padding="23,17">
+              <DockPanel>
+                <Button Name="Toggle" Style="{StaticResource Primary}" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                  <TextBlock FontWeight="Bold" FontSize="17" Name="ApiTitle" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Name="Usage" Foreground="#47526C" Margin="0,7,0,0"/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Padding="23,16" Margin="0,16,0,0">
+              <StackPanel>
+                <DockPanel>
+                  <Button Name="Limit" DockPanel.Dock="Right" Content="请求上限" Background="Transparent" Padding="10,7"/>
+                  <TextBlock FontWeight="Bold" FontSize="17" Text="调用账号" VerticalAlignment="Center"/>
+                </DockPanel>
+                <Button Name="LoginForApi" Content="添加上理账号" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                <StackPanel Name="ApiAccounts"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Padding="23,19" Margin="0,16,0,0">
+              <StackPanel>
+                <DockPanel Margin="0,0,0,14">
+                  <TextBlock FontWeight="Bold" FontSize="17" Text="Agent 接入"/>
+                  <TextBlock Text="OpenAI 兼容  ·  Chat Completions" Foreground="#47526C" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,11">
+                  <Button Name="CopyUrl" DockPanel.Dock="Right" Content="复制地址"/>
+                  <TextBlock Name="Address" FontFamily="Consolas" FontSize="16" VerticalAlignment="Center"/>
+                </DockPanel>
+                <DockPanel>
+                  <Button Name="CopyKey" DockPanel.Dock="Right" Content="复制密钥"/>
+                  <Button Name="Reset" DockPanel.Dock="Right" Background="Transparent" Margin="0,0,8,0" Content="重新生成"/>
+                  <TextBlock Text="本机密钥    kd-••••••••••••" VerticalAlignment="Center"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        </Grid>
+      </DockPanel>
+    </Grid>
+    <DockPanel Name="LoginPane" Visibility="Collapsed" Background="#F4F6FB">
+      <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DFE3EF" BorderThickness="0,0,0,1" Padding="24,15">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Name="Notices" Content="组件许可" Background="Transparent"/>
+            <Button Name="ProfilePage" Content="打开个人页" Margin="0,0,10,0"/>
+            <Button Name="PasteKey" Content="粘贴并绑定" Style="{StaticResource Primary}" Visibility="Collapsed" Margin="0,0,10,0"/>
+            <Button Name="CancelLogin" Background="#EFF1F7" Foreground="#48536A" Content="取消"/>
+          </StackPanel>
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Name="LoginTitle" FontWeight="Bold" FontSize="18" VerticalAlignment="Center" MaxWidth="330" TextTrimming="CharacterEllipsis"/>
+              <Border Background="#EFF1F7" CornerRadius="6" Padding="10,4" Margin="14,0,0,0">
+                <TextBlock Name="Site" Foreground="#47526C" MaxWidth="186" TextTrimming="CharacterEllipsis"/>
+              </Border>
+            </StackPanel>
+            <TextBlock Name="LoginStatus" Foreground="#47526C" TextWrapping="Wrap" Margin="0,6,8,0"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <ContentControl Name="BrowserHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+    </DockPanel>
+    <Border Name="Overlay" Visibility="Collapsed" Background="#75202442">
+      <Border Background="White" CornerRadius="17" Width="478" VerticalAlignment="Center" Padding="26" MaxHeight="{Binding ActualHeight, ElementName=Shell}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Name="EditorScroll">
+          <StackPanel>
+            <TextBlock Name="DialogTitle" FontSize="21" FontWeight="Bold" Margin="0,0,0,18" TextWrapping="Wrap"/>
+            <StackPanel Name="Fields"/>
+            <TextBlock Name="Error" TextWrapping="Wrap" Foreground="#BC3347" Margin="0,0,0,12"/>
+            <DockPanel>
+              <Button Name="Delete" DockPanel.Dock="Left" Background="#FFF0F0" Foreground="#B52B44" Content="移除"/>
+              <Button Name="Save" Style="{StaticResource Primary}" DockPanel.Dock="Right" Content="保存" Padding="23,9"/>
+              <Button Name="Cancel" HorizontalAlignment="Right" Background="#F3F4F9" Foreground="#414B65" Margin="0,0,10,0" Content="取消"/>
+            </DockPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Border>
+    <Border Name="Toast" Visibility="Collapsed" Background="#252948" VerticalAlignment="Bottom" HorizontalAlignment="Center" Padding="18,11" CornerRadius="10" Margin="0,0,0,24">
+      <TextBlock Name="Feedback" Foreground="White"/>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,21 @@
+name: Windows desktop
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and run checks
+        shell: cmd
+        run: build.cmd test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KeyDeck-windows-x64
+          if-no-files-found: error
+          path: |
+            dist/KeyDeck.exe
+            dist/SHA256SUMS.txt

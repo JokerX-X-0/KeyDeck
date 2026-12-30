@@ -1,0 +1,16 @@
+/work/
+/dist/
+/bin/
+/obj/
+*.user
+*.suo
+.vs/
+.env*
+*.dat
+*.secret
+*.key
+*.pfx
+*.log
+*.tmp
+*.zip
+*.exe
